@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<div class="cards">
+  <a class="card" href="{{ url_for('admin_officers') }}"><b>{{ stats.officers }}</b><span>Active Officers</span></a>
+  <a class="card" href="{{ url_for('admin_complaints') }}"><b>{{ stats.complaints }}</b><span>Complaints</span></a>
+  <a class="card" href="{{ url_for('admin_services') }}"><b>{{ stats.services }}</b><span>Service Applications</span></a>
+</div>
+{% endblock %}

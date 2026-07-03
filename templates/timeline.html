@@ -1,0 +1,7 @@
+<ol class="timeline">
+  {% for item in timeline %}
+    <li><b>{{ item.status }}</b> {{ item.created_at }} by {{ item.user_name or "System" }}<br>{{ item.remarks }}</li>
+  {% else %}
+    <li>No timeline events.</li>
+  {% endfor %}
+</ol>

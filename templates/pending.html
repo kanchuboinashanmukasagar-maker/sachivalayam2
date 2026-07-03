@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+  <h1>Pending Approval</h1>
+  <p>Your Admin registration{% if email %} for {{ email }}{% endif %} is waiting for Government Authority verification.</p>
+  <a class="button" href="{{ url_for('login') }}">Back to Login</a>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Officer Dashboard</h1>
+<h2>Assigned Complaints</h2>
+{% set rows = complaints %}
+{% include "complaints_table.html" %}
+<h2>Assigned Government Services</h2>
+{% set rows = services %}
+{% include "services_table.html" %}
+{% endblock %}

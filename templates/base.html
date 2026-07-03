@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Digital Sachivalayam" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">DS</span>
+      <span class="brand-copy">
+        <strong>Digital Sachivalayam</strong>
+        <span>Complaint & Service Management System</span>
+      </span>
+    </div>
+    {% if current_user %}
+      <nav class="top-actions">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('change_password') }}">Change Password</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </nav>
+    {% endif %}
+  </header>
+  <main class="layout">
+    {% if current_user %}
+      <aside class="sidebar">
+        <p class="user">{{ current_user.full_name }}<br><small>{{ current_user.role.replace('_', ' ') }}</small></p>
+        <p class="nav-label">Navigation</p>
+        {% if current_user.role == "GOVERNMENT_AUTHORITY" %}
+          <a href="{{ url_for('authority_dashboard') }}">Overview</a>
+          <a href="{{ url_for('authority_admin_requests') }}">Admin Requests</a>
+          <a href="{{ url_for('authority_complaints') }}">Complaints</a>
+          <a href="{{ url_for('authority_services') }}">Services</a>
+          <a href="{{ url_for('authority_audit_logs') }}">Audit Logs</a>
+        {% elif current_user.role == "ADMIN" %}
+          <a href="{{ url_for('admin_dashboard') }}">Overview</a>
+          <a href="{{ url_for('admin_officers') }}">Officers</a>
+          <a href="{{ url_for('admin_complaints') }}">Assign Complaints</a>
+          <a href="{{ url_for('admin_services') }}">Assign Services</a>
+        {% elif current_user.role == "OFFICER" %}
+          <a href="{{ url_for('officer_dashboard') }}">Assigned Work</a>
+        {% elif current_user.role == "CITIZEN" %}
+          <a href="{{ url_for('citizen_dashboard') }}">My Dashboard</a>
+          <a href="{{ url_for('citizen_new_complaint') }}">Submit Complaint</a>
+          <a href="{{ url_for('citizen_new_service') }}">Apply Service</a>
+        {% endif %}
+      </aside>
+    {% endif %}
+    <section class="content">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</body>
+</html>

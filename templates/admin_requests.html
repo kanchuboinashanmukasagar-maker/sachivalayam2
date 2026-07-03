@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Requests</h1>
+<div class="tabs">
+  <a href="{{ url_for('authority_admin_requests', status='PENDING_APPROVAL') }}">Pending</a>
+  <a href="{{ url_for('authority_admin_requests', status='APPROVED') }}">Approved</a>
+  <a href="{{ url_for('authority_admin_requests', status='REJECTED') }}">Rejected</a>
+  <a href="{{ url_for('authority_admin_requests', status=status, archived=1) }}">Archived</a>
+</div>
+<table>
+  <thead><tr><th>Name</th><th>Employee ID</th><th>Email</th><th>Department</th><th>District</th><th>Mandal</th><th>Village/Ward</th><th>Status</th><th>Submitted</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.full_name }}</td><td>{{ row.employee_id }}</td><td>{{ row.email }}</td><td>{{ row.department }}</td>
+      <td>{{ row.district }}</td><td>{{ row.mandal }}</td><td>{{ row.village_ward }}</td><td>{{ row.status }}</td><td>{{ row.submitted_date }}</td>
+      <td>
+        {% if row.status == "PENDING_APPROVAL" and not archived %}
+          <form method="post" action="{{ url_for('authority_admin_request_action', request_id=row.id, action='approve') }}"><input name="remarks" placeholder="Remarks"><button>Approve</button></form>
+          <form method="post" action="{{ url_for('authority_admin_request_action', request_id=row.id, action='reject') }}"><input name="remarks" placeholder="Remarks"><button class="danger">Reject</button></form>
+        {% elif not archived %}
+          <form method="post" action="{{ url_for('authority_admin_request_action', request_id=row.id, action='archive') }}"><button>Archive</button></form>
+        {% else %}
+          <form method="post" action="{{ url_for('authority_admin_request_action', request_id=row.id, action='restore') }}"><button>Restore</button></form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="10">No requests found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

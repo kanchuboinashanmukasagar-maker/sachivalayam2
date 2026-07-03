@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Apply Government Service</h1>
+<form method="post" class="grid-form panel">
+  <label>Service Type <select name="service_type" required><option>Income Certificate</option><option>Pension Application</option><option>Ration Card</option><option>Caste Certificate</option><option>Residence Certificate</option><option>Birth Certificate</option><option>Death Certificate</option></select></label>
+  <label>District <input name="district" required></label>
+  <label>Village <input name="village" required></label>
+  <label class="full">Uploaded Documents / Notes <textarea name="documents"></textarea></label>
+  <button>Submit Application</button>
+</form>
+{% endblock %}

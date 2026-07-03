@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Citizen Dashboard</h1>
+<div class="actions">
+  <a class="button" href="{{ url_for('citizen_new_complaint') }}">Submit Complaint</a>
+  <a class="button secondary" href="{{ url_for('citizen_new_service') }}">Apply Government Service</a>
+</div>
+<h2>My Complaints</h2>
+{% set rows = complaints %}
+{% include "complaints_table.html" %}
+<h2>My Service Applications</h2>
+{% set rows = services %}
+{% include "services_table.html" %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Service Application {{ row.application_no }}</h1>
+<div class="panel details">
+  <p><b>Citizen:</b> {{ row.citizen_name }}</p>
+  <p><b>Service:</b> {{ row.service_type }}</p>
+  <p><b>Status:</b> {{ row.status }}</p>
+  <p><b>Assigned Officer Name:</b> {{ row.officer_name or "Not Yet Assigned" }}</p>
+  <p><b>Department:</b> {{ row.officer_department or "-" }}</p>
+  <p><b>Assigned Date:</b> {{ row.assigned_at or "-" }}</p>
+  <p><b>Officer Remarks:</b> {{ row.officer_remarks or row.assignment_remarks or "-" }}</p>
+  <p><b>Documents:</b> {{ row.documents or "-" }}</p>
+</div>
+<h2>Timeline</h2>
+{% include "timeline.html" %}
+{% endblock %}

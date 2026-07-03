@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Submit Complaint</h1>
+<form method="post" class="grid-form panel">
+  <label>Title <input name="title" required></label>
+  <label>Category <select name="category" required><option>Water Supply</option><option>Drainage</option><option>Roads</option><option>Street Lights</option><option>Sanitation</option><option>Certificates</option><option>Pensions</option><option>Others</option></select></label>
+  <label class="full">Description <textarea name="description" required></textarea></label>
+  <label class="full">Location <input name="location"></label>
+  <button>Submit Complaint</button>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Officer Management</h1>
+<form method="post" class="grid-form panel">
+  <label>Name <input name="full_name" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Department <input name="department" required></label>
+  <label>Mobile Number <input name="mobile_number"></label>
+  <label>Password <input type="password" name="password" minlength="8" required></label>
+  <button>Create Officer</button>
+</form>
+<table>
+  <thead><tr><th>Name</th><th>Email</th><th>Department</th></tr></thead>
+  <tbody>{% for row in rows %}<tr><td>{{ row.full_name }}</td><td>{{ row.email }}</td><td>{{ row.department }}</td></tr>{% else %}<tr><td colspan="3">No officers found.</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

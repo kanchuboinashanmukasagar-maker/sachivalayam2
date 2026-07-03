@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Audit Logs</h1>
+<div class="tabs">
+  <a href="{{ url_for('authority_audit_logs') }}">Visible Logs</a>
+  <a href="{{ url_for('authority_audit_logs', archived=1) }}">Archived Logs</a>
+</div>
+<table>
+  <thead><tr><th>Date</th><th>User</th><th>Action</th><th>Details</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.created_at }}</td><td>{{ row.user_name or "System" }}</td><td>{{ row.action }}</td><td>{{ row.details }}</td>
+      <td><form method="post" action="{{ url_for('authority_audit_log_action', log_id=row.id, action='restore' if archived else 'archive') }}"><button>{{ "Restore" if archived else "Archive" }}</button></form></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">No audit logs found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

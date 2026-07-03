@@ -1,0 +1,51 @@
+<table>
+  <thead><tr><th>ID</th><th>Citizen</th><th>Title</th><th>Category</th><th>Description</th><th>Status</th><th>Officer</th><th>Department</th><th>Assigned Date</th><th>Last Updated</th>{% if can_assign %}<th>Action</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td><a href="{{ url_for('complaint_detail', complaint_id=row.id) }}">{{ row.complaint_no }}</a></td>
+      <td>{{ row.citizen_name }}</td><td>{{ row.title }}</td><td>{{ row.category }}</td><td>{{ row.description }}</td><td>{{ row.status }}</td>
+      <td>{{ row.officer_name or "Not Yet Assigned" }}</td>
+      <td>{{ row.officer_department or "-" }}</td>
+      <td>{{ row.assigned_at or "-" }}</td><td>{{ row.updated_at }}</td>
+      {% if can_assign %}
+      <td>
+        {% if row.assigned_admin_id and current_user.role == "ADMIN" and row.assigned_admin_id != current_user.id %}
+          Already assigned by Admin {{ row.admin_name }}
+        {% elif row.assigned_officer_id %}
+          <span class="status-pill">Assigned</span>
+          {% if row.assigned_admin_id == current_user.id %}
+            <details class="inline-reassign">
+              <summary>Reassign</summary>
+              <form method="post" action="{{ url_for('admin_assign_complaint', complaint_id=row.id) }}">
+                <select name="assigned_officer_id" required>
+                  <option value="">Select Officer</option>
+                  {% for officer in officers %}
+                    <option value="{{ officer.id }}" {% if officer.id == row.assigned_officer_id %}selected{% endif %}>{{ officer.full_name }} ({{ officer.department }})</option>
+                  {% endfor %}
+                </select>
+                <input name="assignment_remarks" placeholder="Remarks">
+                <button>Reassign</button>
+              </form>
+            </details>
+          {% endif %}
+        {% else %}
+          <form method="post" action="{{ url_for('admin_assign_complaint', complaint_id=row.id) }}">
+            <select name="assigned_officer_id" required>
+              <option value="">Select Officer</option>
+              {% for officer in officers %}
+                <option value="{{ officer.id }}">{{ officer.full_name }} ({{ officer.department }})</option>
+              {% endfor %}
+            </select>
+            <input name="assignment_remarks" placeholder="Remarks">
+            <button>Assign</button>
+          </form>
+        {% endif %}
+      </td>
+      {% endif %}
+    </tr>
+  {% else %}
+    <tr><td colspan="11">No complaints found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>

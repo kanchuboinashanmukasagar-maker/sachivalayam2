@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Government Authority Dashboard</h1>
+<div class="cards">
+  <a class="card" href="{{ url_for('authority_admin_requests') }}"><b>{{ stats.pending_admins }}</b><span>Pending Admin Requests</span></a>
+  <a class="card" href="{{ url_for('authority_complaints') }}"><b>{{ stats.complaints }}</b><span>Complaints</span></a>
+  <a class="card" href="{{ url_for('authority_services') }}"><b>{{ stats.services }}</b><span>Service Applications</span></a>
+  <a class="card" href="{{ url_for('authority_audit_logs') }}"><b>{{ stats.audit }}</b><span>Visible Audit Logs</span></a>
+</div>
+{% endblock %}

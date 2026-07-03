@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card wide">
+  <h1>Citizen Registration</h1>
+  <form method="post" class="grid-form">
+    <label>Full Name <input name="full_name" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Mobile Number <input name="mobile_number"></label>
+    <label>Village <input name="village"></label>
+    <label class="full">Address <textarea name="address"></textarea></label>
+    <label>Password <input type="password" name="password" minlength="8" required></label>
+    <label>Confirm Password <input type="password" name="confirm_password" minlength="8" required></label>
+    <button type="submit">Register</button>
+  </form>
+</section>
+{% endblock %}
